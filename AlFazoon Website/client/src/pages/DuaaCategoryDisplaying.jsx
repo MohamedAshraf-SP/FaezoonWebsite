@@ -70,15 +70,15 @@ export default function DuaaCategoryDisplaying() {
   // Load Categories with Counts
   const categoryNames = [
 
-    { name: "Hadiths", endpoint: "hadiths" },
-    { name: "Aqidah", endpoint: "aqidahs" },
-    { name: "Azkar", endpoint: "azkars" },
-    { name: "Dua", endpoint: "douas" },
-    { name: "Fiqh", endpoint: "feqhs" },
-    { name: "Tawheed", endpoint: "Tawheeds" },
-    { name: "Arbaeen Nawawi", endpoint: "arboonNawwis" },
-    { name: "Prophet Stories", endpoint: "anbiaaStories" },
-    { name: "Companions Stories", endpoint: "sahabaaStories" },
+    { name: "Hadiths", endpoint: "hadiths", path: "hadiths" },
+    { name: "Aqidah", endpoint: "aqidahs", path: "aqidahs" },
+    { name: "Azkar", endpoint: "azkars", path: "azkars" },
+    { name: "Dua", endpoint: "douas", path: "douas" },
+    { name: "Fiqh", endpoint: "feqhs", path: "Fiqh" },
+    { name: "Tawheed", endpoint: "Tawheeds", path: "Tawheed" },
+    { name: "Arbaeen Nawawi", endpoint: "arboonNawwis", path: "arboonNawwis" },
+    { name: "Prophet Stories", endpoint: "anbiaaStories", path: "ProphetStories" },
+    { name: "Companions Stories", endpoint: "sahabaaStories", path: "CompanionsStories" },
   ];
   useEffect(() => {
     const fetchcategoryData = async () => {
@@ -86,7 +86,7 @@ export default function DuaaCategoryDisplaying() {
         const categoryData = await Promise.all(
           categoryNames.map(async (category) => {
             const count = await getCount(category.endpoint);
-            return { name: category.name, count, link: category };
+            return { name: category.name, count, link: category.path };
           })
         );
         setCategories(categoryData);
